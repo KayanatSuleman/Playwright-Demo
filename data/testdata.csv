@@ -1,0 +1,4 @@
+principal,rate,years,compound
+10000,5,3,annually
+5000,3,5,monthly
+12000,4,2,semiannually
