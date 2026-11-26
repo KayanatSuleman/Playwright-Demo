@@ -1,6 +1,6 @@
 # Playwright Demo — Python Test Automation Framework
 
-<img width="194" height="122" alt="Playwright-demo" src="https://github.com/user-attachments/assets/7cd28903-f31f-4a79-b1c7-69a00d3a1a99" />
+<img width="800" alt="Playwright-demo" src="https://github.com/user-attachments/assets/7cd28903-f31f-4a79-b1c7-69a00d3a1a99" />
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-1.55.0-2EAD33)
