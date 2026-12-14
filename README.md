@@ -27,6 +27,10 @@ This is a personal portfolio project under active development, rather than a pro
 
 ## Automated Test Demonstrations
 
+### Microsoft Power Pages 
+
+https://github.com/user-attachments/assets/20820329-b271-4ea7-934b-16c6d1a641f3
+
 ### Compound Interest Calculator
 
 https://github.com/user-attachments/assets/134f6b3f-ad3d-4202-b433-2aa28f612670
