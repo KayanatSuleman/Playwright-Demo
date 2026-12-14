@@ -1,8 +1,5 @@
-# Playwright Demo — Python Test Automation Framework
 
-
-https://github.com/user-attachments/assets/134f6b3f-ad3d-4202-b433-2aa28f612670
-
+# Playwright Demo — Multi-Application Python Test Automation Framework
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-1.55.0-2EAD33)
@@ -11,88 +8,209 @@ https://github.com/user-attachments/assets/134f6b3f-ad3d-4202-b433-2aa28f612670
 
 ## Overview
 
-I developed this browser automation project to demonstrate how Python and Playwright can be used to validate financial calculations through behaviour-driven and data-driven testing. The project tests the public [Calculator.net Interest Calculator](https://www.calculator.net/interest-calculator.html).
+I developed this browser automation framework to demonstrate how Python and Playwright can support multiple web applications using a consistent, maintainable test automation architecture.
 
-The framework uses the Page Object Model (POM) to separate browser interactions from test logic, Pytest for execution and assertions, and Gherkin to express an expected business outcome in a readable format. It also captures screenshots and prints execution details to support test investigation.
+Initially focused on financial calculations, I extended the framework to automate a genuine Microsoft Power Pages application without introducing a separate testing framework.
+
+The framework incorporates:
+
+- Behaviour-Driven Development (BDD)
+- Page Object Model (POM)
+- Data-driven testing
+- Reusable browser interactions
+- Dynamic element locators
+- Automated assertions
+- Screenshot evidence capture
+- Multi-application test execution
 
 This is a personal portfolio project under active development, rather than a production-ready regression suite.
 
-## Technology stack
+## Automated Test Demonstrations
+
+### Compound Interest Calculator
+
+https://github.com/user-attachments/assets/134f6b3f-ad3d-4202-b433-2aa28f612670
+
+### Microsoft Power Pages — Public License Lookup
+
+<!-- Insert Power Pages demonstration GIF or video here -->
+
+The automated journey demonstrates browser navigation, form interactions, jurisdiction selection, search result validation and authorisation expansion within a Microsoft Power Pages application.
+
+## Applications Under Test
+
+| Application | Test coverage |
+| --- | --- |
+| [Calculator.net Interest Calculator](https://www.calculator.net/interest-calculator.html) | Financial calculations, form interactions and exact result validation |
+| [FSBPT Public License Lookup](https://fsbptpll.powerappsportals.com/License-Search/) | Microsoft Power Pages automation, dropdown selection, search results and authorisation expansion |
+
+## Latest Test Execution Results
+
+Successfully executed both BDD scenarios on 14 December 2026.
+
+| Metric | Result |
+| --- | --- |
+| BDD tests executed | 2 |
+| Tests passed | 2 |
+| Tests failed | 0 |
+| Pass rate | 100% |
+| Total execution time | 17.52 seconds |
+| Browser | Chromium |
+| Operating system | macOS |
+| Python version | 3.14.0 |
+
+| Test scenario | Status |
+| --- | --- |
+| Calculate annual compound interest | PASSED |
+| Search for licence holders in California | PASSED |
+
+The results apply specifically to the two verified BDD scenarios, rather than the entire repository.
+
+## Technology Stack
 
 | Technology | Version | Purpose |
 | --- | --- | --- |
-| Python | 3.14.0 (previous local run) | Programming language |
-| Playwright | 1.55.0 | Synchronous browser automation with Chromium |
-| Pytest | 9.0.0 | Fixtures, parameterisation and assertions |
-| Pytest-BDD | 8.1.0 | Gherkin scenario binding and step definitions |
-| Gherkin (`gherkin-official`) | 29.0.0 | Given/When/Then scenario syntax |
-| CSV (`csv.DictReader`) | Python standard library | External test data |
+| Python | 3.14.0 | Core programming language |
+| Playwright | 1.55.0 | Synchronous browser automation |
+| Pytest | 9.0.0 | Test execution, fixtures and assertions |
+| Pytest-BDD | 8.1.0 | Behaviour-Driven Development |
+| Gherkin | 29.0.0 | Human-readable test scenarios |
+| Page Object Model | — | Separation of test logic and browser interactions |
+| CSV | Python standard library | External test data |
+| Microsoft Power Pages | — | Power Platform application under test |
 | Git / GitHub | — | Version control and source management |
 
-All third-party Python dependencies are pinned in `requirements.txt`.
+Third-party Python dependencies are pinned in `requirements.txt`.
 
-## Repository structure
+## Repository Structure
 
 ```text
 Playwright-Demo/
 ├── data/
 │   └── testdata.csv
 ├── features/
-│   └── interest_calculator.feature
+│   ├── interest_calculator.feature
+│   └── license_lookup.feature
 ├── pages/
 │   ├── __init__.py
-│   └── interest_calculator_page.py
+│   ├── interest_calculator_page.py
+│   └── license_lookup_page.py
 ├── steps/
-│   └── interest_calculator_steps.py
+│   ├── interest_calculator_steps.py
+│   └── license_lookup_steps.py
 ├── tests/
 │   ├── __init__.py
 │   ├── test_bdd_steps.py
-│   └── test_interest_calculator_bdd.py
-├── reports/                      # Screenshot evidence
-├── test_locators.py              # Standalone locator smoke script
+│   ├── test_interest_calculator_bdd.py
+│   └── test_license_lookup.py
+├── reports/
+├── test_locators.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-Generated Python bytecode directories are omitted from this diagram. They are present in the reviewed snapshot and should be excluded from future commits.
+Generated Python bytecode, virtual environments, authentication files and newly generated reports are excluded through `.gitignore`.
 
-## Framework architecture
+Previously committed calculator screenshots remain available as existing test evidence.
+
+## Framework Architecture
 
 ```mermaid
 flowchart TD
-    A[Gherkin feature file] --> B[BDD test and step definitions]
-    C[CSV test data] --> D[Pytest parameterised test]
-    B --> E[InterestCalculatorPage]
-    D --> E
-    F[Standalone locator script] --> E
-    E --> G[Playwright synchronous API]
-    G --> H[Chromium browser]
-    H --> I[Calculator.net Interest Calculator]
-    I --> E
-    E --> J[Ending balance retrieval]
-    J --> K[BDD exact result assertion]
-    J --> L[CSV validation - needs improvement]
-    E --> M[Screenshot evidence]
+    A[Python Playwright Framework] --> B[Interest Calculator]
+    A --> C[Microsoft Power Pages]
+
+    B --> D[Gherkin Feature]
+    C --> E[Gherkin Feature]
+
+    D --> F[Calculator BDD Test and Steps]
+    E --> G[License Lookup BDD Test and Steps]
+
+    F --> H[InterestCalculatorPage]
+    G --> I[LicenseLookupPage]
+
+    N[CSV Test Data] --> O[Parameterised Calculator Test]
+    O --> H
+
+    H --> J[Playwright Sync API]
+    I --> J
+
+    J --> K[Chromium Browser]
+
+    K --> L[Calculator.net]
+    K --> M[Microsoft Power Pages]
+
+    F --> P[Exact Result Assertion]
+    G --> Q[Search Results and Expanded State Assertions]
+
+    F --> R[Screenshot Evidence]
+    G --> R
 ```
 
 ### Page Object Model
 
-`InterestCalculatorPage` centralises the selectors and browser actions used by the tests. It provides methods for entering the principal, interest rate and duration; choosing a compounding frequency; calculating and retrieving the ending balance; resetting optional inputs; and capturing screenshots.
+The framework separates application-specific browser interactions from test execution and business scenarios.
 
-The implementation combines CSS attribute selectors for form controls, a role-based selector for the Calculate button, and a regular-expression-filtered table row for the ending balance. Result retrieval waits for the result cell to become visible, with a timeout of 10 seconds.
+#### InterestCalculatorPage
 
-### Behaviour-driven testing
+Responsible for:
 
-`features/interest_calculator.feature` defines the expected behaviour. `tests/test_bdd_steps.py` links that scenario to Pytest-BDD step definitions and uses a fixture to launch and close a Chromium browser for the scenario. A separate step module exists under `steps/`, but its wording does not currently match the active feature file and needs consolidation.
+- Calculator navigation
+- Principal amount input
+- Interest rate input
+- Investment duration input
+- Compounding frequency selection
+- Resetting optional calculator inputs
+- Calculation execution
+- Ending balance retrieval
+- Screenshot capture
 
-### Data-driven testing
+The implementation uses CSS attribute selectors, role-based locators and regular-expression-filtered table rows.
 
-`tests/test_interest_calculator_bdd.py` loads records from `data/testdata.csv` using `csv.DictReader` and executes one parameterised browser test for each row. The three records exercise annual, monthly and semiannual compounding. The input combinations are implemented; reliable expected-result validation is not yet complete.
+#### LicenseLookupPage
 
-## Test coverage
+Responsible for:
 
-### Verified BDD scenario: annual compound interest
+- Microsoft Power Pages navigation
+- First name input
+- Last name input
+- Jurisdiction dropdown selection
+- Search execution
+- Search confirmation
+- Authorisation expansion
+
+The implementation primarily uses Playwright role-based locators to identify accessible application controls.
+
+Dynamic regular-expression locators are used to identify authorisation buttons without hardcoding individual licence holders' names.
+
+### Behaviour-Driven Development
+
+Gherkin feature files describe expected application behaviour using Given, When and Then statements.
+
+Pytest-BDD connects these scenarios to Python step definitions and application-specific page objects.
+
+Each verified BDD scenario uses its own browser fixture, allowing the applications to be tested independently or within a combined Pytest execution.
+
+### Data-Driven Testing
+
+The framework also includes CSV-based test parameterisation.
+
+Test records are loaded using Python's `csv.DictReader`, allowing multiple input combinations to be executed through the same calculator page object.
+
+This functionality currently supports:
+
+- Annual compounding
+- Monthly compounding
+- Semiannual compounding
+
+Reliable expected-result validation for the CSV execution path remains under development.
+
+## Automated Test Coverage
+
+### Test 1 — Compound Interest Calculator
+
+#### Business Scenario
 
 ```gherkin
 Feature: Interest Calculator
@@ -107,55 +225,212 @@ Feature: Interest Calculator
     Then I should see the result 1102.50
 ```
 
-The BDD scenario resets annual and monthly contributions, extra months, tax and inflation to zero before entering the test inputs. This isolates the compound interest calculation from optional calculator settings.
+#### Test Data
 
-For this scenario, the expected ending balance is calculated as `1000 × (1 + 0.05)^2 = 1102.50`.
-
-| Input / outcome | Value |
+| Input | Value |
 | --- | --- |
-| Initial investment | $1,000 |
+| Principal | $1,000 |
 | Annual interest rate | 5% |
 | Investment duration | 2 years |
-| Compounding | Annually |
+| Compounding frequency | Annually |
 | Expected ending balance | $1,102.50 |
-| Observed ending balance | $1,102.50 |
-| Previous local execution | Passed |
+| Actual ending balance | $1,102.50 |
+| Test status | PASSED |
 
-The assertion removes currency symbols, commas and surrounding whitespace, then compares the resulting actual and expected strings for exact equality.
+The expected ending balance is calculated using:
 
-### CSV-driven coverage (in development)
+```text
+A = P(1 + r/n)^(nt)
 
-| Principal | Annual rate | Years | Compounding | Captured ending balance |
-| ---: | ---: | ---: | --- | ---: |
-| $10,000 | 5% | 3 | Annually | $28,126.88 |
-| $5,000 | 3% | 5 | Monthly | $33,183.93 |
-| $12,000 | 4% | 2 | Semiannually | $23,603.35 |
+A = 1000 × (1 + 0.05)^2
 
-These balances are observations from the existing screenshots, not verified expected outcomes. The screenshots show a $5,000 annual contribution and 3% inflation setting. The CSV test does not reset these optional fields, and the CSV currently has no `expected_result` column. As a result, the current substring assertion can pass without checking an expected value. This is a known limitation, not evidence of passing financial validation.
+A = 1102.50
+```
 
-## Installation and execution
+Optional contributions, extra months, tax and inflation are reset to zero before executing the scenario to isolate the calculation.
 
-The previous successful run used Python 3.14.0 on macOS. The following setup commands are intended for macOS/Linux; a clean installation has not yet been independently validated. The application under test is external, so execution requires an internet connection and a working graphical browser session (the current tests run with `headless=False`).
+The assertion removes currency symbols, commas and surrounding whitespace before comparing the actual and expected results for exact equality.
+
+### Test 2 — Microsoft Power Pages Automation
+
+#### Proof of Concept
+
+This test demonstrates the ability to extend the existing Python Playwright framework to automate a genuine Microsoft Power Platform website.
+
+The application under test is a publicly accessible Microsoft Power Pages website, formerly known as Power Apps Portals.
+
+#### Business Scenario
+
+```gherkin
+Feature: Public License Lookup
+
+  As a user of the Public License Lookup application
+  I want to search for licence holders
+  So that I can view their authorisation details
+
+  Scenario: Search for licence holders in California
+    Given I navigate to the Public License Lookup application
+    When I enter "A" as the first name
+    And I enter "B" as the last name
+    And I select "California" as the jurisdiction
+    And I click the Search button
+    And I confirm the search
+    Then search results should be displayed
+    When I expand the first available authorisation
+    Then the authorisation details should be visible
+```
+
+#### Test Data
+
+| Input | Value |
+| --- | --- |
+| First name search | A |
+| Last name search | B |
+| Jurisdiction | California |
+| Search results displayed | Verified |
+| Authorisation expanded | Verified |
+| Test status | PASSED |
+
+#### Technical Implementation
+
+The Power Pages automation demonstrates:
+
+- Browser-based interaction with a Microsoft Power Platform application
+- Role-based element identification
+- Text input automation
+- Native HTML dropdown selection
+- Confirmation button interactions
+- Dynamic search result locators
+- Accessibility attribute assertions
+- Screenshot evidence capture
+
+The jurisdiction dropdown is selected using a reusable method:
+
+```python
+def select_jurisdiction(self, jurisdiction):
+    self.jurisdiction_dropdown.select_option(label=jurisdiction)
+```
+
+This avoids hardcoding jurisdiction-specific option values and allows the method to support additional test scenarios.
+
+Dynamic authorisation buttons are identified using:
+
+```python
+self.authorization_buttons = page.get_by_role(
+    "button",
+    name=re.compile(r"Show the \d+ authorizations? held by")
+)
+```
+
+Search result visibility is validated using:
+
+```python
+expect(
+    license_page.authorization_buttons.first
+).to_be_visible(timeout=15000)
+```
+
+The expanded authorisation state is validated using:
+
+```python
+expect(
+    license_page.authorization_buttons.first
+).to_have_attribute("aria-expanded", "true")
+```
+
+This assertion verifies the expanded UI state rather than the correctness of underlying licence records or individual authorisation detail fields.
+
+#### Technical Challenges and Resolution
+
+During initial execution, the automated test encountered a timeout while waiting for the Continue button.
+
+Investigation identified the missing jurisdiction selection as a potential cause. The page object, Gherkin scenario and BDD step definitions were extended to explicitly select California before submitting the search.
+
+Following these changes, the automated scenario completed successfully.
+
+#### Power Platform Compatibility
+
+| Platform | Validation status |
+| --- | --- |
+| Microsoft Power Pages | Successfully tested |
+| Power Apps Canvas applications | Not yet tested |
+| Power Apps Model-driven applications | Not yet tested |
+| Authenticated enterprise environments | Not yet tested |
+
+The proof of concept establishes compatibility with Microsoft Power Pages, rather than all Microsoft Power Apps runtimes.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python
+- Git
+- pip
+- Internet connection
+
+The verified local execution used Python 3.14.0 on macOS.
+
+### Clone the Repository
 
 ```bash
 git clone https://github.com/KayanatSuleman/Playwright-Demo.git
 cd Playwright-Demo
+```
+
+### Create a Virtual Environment
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+### Install Playwright Chromium
+
+```bash
 python -m playwright install chromium
+```
+
+### Create the Reports Directory
+
+```bash
 mkdir -p reports
 ```
 
-### Run the verified BDD scenario
+A clean installation on a separate environment has not yet been independently validated.
+
+## Executing Automated Tests
+
+### Execute the Interest Calculator Test
 
 ```bash
 python -m pytest tests/test_bdd_steps.py -v -s
 ```
 
-Example output from the previous local execution:
+### Execute the Microsoft Power Pages Test
+
+```bash
+python -m pytest tests/test_license_lookup.py -v -s
+```
+
+### Execute Both Verified BDD Tests
+
+```bash
+python -m pytest tests/test_bdd_steps.py tests/test_license_lookup.py -v -s
+```
+
+### Successful Combined Execution
 
 ```text
+collected 2 items
+
+tests/test_bdd_steps.py::test_calculate_annual_compound_interest
+
 Reset optional inputs to zero
 Filled Principal with: 1000
 Filled Interest Rate with: 5
@@ -164,59 +439,134 @@ Selected Compound Frequency: annually
 Clicked Calculate button
 Calculation result found: $1,102.50
 Screenshot saved to: reports/1102.50.png
+
 Verified result: Expected 1102.50, Got 1102.50
+
+PASSED
+
+tests/test_license_lookup.py::test_search_for_licence_holders_in_california
+
+Power Pages test passed successfully
+Screenshot saved to: reports/license_lookup_passed.png
+
+PASSED
+
+================ 2 passed in 17.52s ================
 ```
 
-### Run the parameterised CSV test only
+### Execute the Parameterised CSV Test
 
 ```bash
 python -m pytest tests/test_interest_calculator_bdd.py::test_interest_calculator -v -s
 ```
 
-This is useful for developing the data-driven execution path. Do not treat its current passing assertions as proof of numerical correctness until expected values and input defaults are fixed.
+The CSV execution path is currently under development and requires improvements to expected-result validation before its results can be treated as evidence of financial correctness.
 
-### Run the standalone locator script
+### Execute the Standalone Locator Script
 
 ```bash
 python test_locators.py
 ```
 
-The script launches Chromium, enters a principal of 10,000, a rate of 5%, a duration of three years and semiannual compounding, then prints the ending balance. It is a locator exploration script, not an assertion-based test.
+This script supports browser interaction and locator exploration rather than assertion-based testing.
 
-A full unfiltered Pytest run is not currently recommended: the standalone script executes browser actions during import, and the CSV test module also registers the feature scenario without matching locally discoverable steps.
+A full unfiltered Pytest execution is not currently recommended because the legacy locator script executes browser interactions during import, and the CSV test module requires improvements to scenario registration.
 
-## Test evidence
+## Test Evidence and Reporting
 
-The page object captures screenshots at the end of browser interactions. Four example screenshots are included in the reviewed repository:
+The framework captures screenshots and console execution logs to support result investigation.
 
-- [Annual BDD scenario — $1,102.50](reports/1102.50.png)
-- [CSV — annual compounding](reports/10000_annually.png)
-- [CSV — monthly compounding](reports/5000_monthly.png)
-- [CSV — semiannual compounding](reports/12000_semiannually.png)
+| Application | Evidence |
+| --- | --- |
+| Interest Calculator | `reports/1102.50.png` |
+| Microsoft Power Pages | `reports/license_lookup_passed.png` |
 
-The BDD screenshot contains a consent overlay, although the result is visible behind it. Handling this overlay is a planned reliability improvement. Screenshots are captured before assertions and therefore provide execution evidence rather than independently proving test success.
+### Interest Calculator Screenshot
 
-## Current limitations and development roadmap
+[View captured test evidence](reports/1102.50.png)
 
-The following improvements are identified from the current implementation:
+The calculator screenshot is captured before the final assertion.
 
-- [x] Implement reusable page object and browser actions.
-- [x] Execute a Gherkin-based scenario with an exact expected-result assertion.
-- [x] Implement CSV-based Pytest parameterisation.
-- [x] Capture screenshots and console execution logs.
-- [ ] Add independently calculated expected balances to the CSV and replace the substring assertion with a strict numeric comparison.
-- [ ] Reset optional fields consistently across all test paths.
-- [ ] Consolidate duplicate BDD step definitions and remove unintended duplicate scenario registration.
-- [ ] Move standalone locator execution behind a `__main__` guard or outside Pytest discovery.
-- [ ] Handle consent overlays and make browser execution configurable for headless runs.
-- [ ] Configure `.gitignore` and remove tracked Python caches; distinguish generated reports from curated evidence.
-- [ ] Add negative, boundary and cross-browser test coverage.
-- [ ] Add automated reporting and a GitHub Actions CI workflow.
+### Microsoft Power Pages Screenshot
 
-No continuous integration workflow, HTML report generation, or cross-browser execution is implemented in the reviewed snapshot.
+The Power Pages screenshot is captured after the final expanded-state assertion succeeds.
+
+Generated Power Pages screenshots are retained locally rather than committed to GitHub because public search results may contain personal information.
+
+Any published screenshots or demonstrations should redact licence holders' personal information.
+
+## Data-Driven Test Coverage
+
+The calculator framework contains the following additional CSV input combinations:
+
+| Principal | Interest rate | Years | Compounding |
+| --- | --- | --- | --- |
+| $10,000 | 5% | 3 | Annually |
+| $5,000 | 3% | 5 | Monthly |
+| $12,000 | 4% | 2 | Semiannually |
+
+The current CSV does not include an expected-result column, and optional calculator settings are not consistently reset.
+
+The existing substring assertion can therefore produce a false positive. Improving this validation is a priority within the development roadmap.
+
+## Development Roadmap
+
+### Completed
+
+- [x] Establish Python Playwright automation framework
+- [x] Implement Behaviour-Driven Development
+- [x] Implement Page Object Model
+- [x] Implement CSV-based test parameterisation
+- [x] Automate compound interest calculator
+- [x] Implement exact financial result validation
+- [x] Extend framework to Microsoft Power Pages
+- [x] Implement dynamic role-based locators
+- [x] Implement dropdown and confirmation interactions
+- [x] Capture automated screenshot evidence
+- [x] Execute multiple application-specific BDD scenarios
+- [x] Successfully execute both verified BDD tests
+- [x] Configure Git exclusions
+- [x] Remove tracked Python cache files
+- [x] Document framework architecture and execution
+
+### Planned Improvements
+
+- [ ] Implement GitHub Actions CI pipeline
+- [ ] Implement automated HTML test reporting
+- [ ] Configure headless and headed browser execution
+- [ ] Implement shared browser fixtures
+- [ ] Consolidate duplicate BDD step definitions
+- [ ] Improve Pytest test discovery
+- [ ] Add independently calculated CSV expected results
+- [ ] Standardise optional calculator input resets
+- [ ] Improve consent overlay handling
+- [ ] Expand Power Pages assertion coverage
+- [ ] Implement negative test scenarios
+- [ ] Implement boundary value testing
+- [ ] Implement cross-browser execution
+- [ ] Separate curated evidence from generated reports
+- [ ] Validate Canvas Power Apps compatibility
+- [ ] Validate Model-driven Power Apps compatibility
+- [ ] Establish an authenticated Power Platform testing approach
+
+## Current Limitations
+
+- Both applications depend on externally hosted websites.
+- Browser execution currently uses headed Chromium.
+- Continuous integration and automated HTML reporting have not yet been implemented.
+- CSV expected-result validation requires improvement.
+- Power Pages search results may change over time.
+- The Power Pages proof of concept uses anonymous, read-only interactions.
+- Canvas and Model-driven Power Apps compatibility remains unverified.
+
+Testing against public applications is limited to individual, read-only functional test execution.
 
 ## Author
 
-**Kayanat Suleman** — Software Development Engineer in Test (SDET)
+**Kayanat Suleman**
 
-[GitHub profile](https://github.com/KayanatSuleman)
+Software Development Engineer in Test (SDET)
+
+Focused on software quality engineering, test automation, Behaviour-Driven Development, maintainable automation architecture and continuous improvement.
+
+[GitHub Profile](https://github.com/KayanatSuleman)
