@@ -1,0 +1,22 @@
+# Virtual environments
+venv/
+venv1/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated test evidence
+reports/
+test-results/
+playwright-report/
+
+# Credentials and authentication
+.env
+.env.*
+playwright/.auth/
+
+# macOS
+.DS_Store
